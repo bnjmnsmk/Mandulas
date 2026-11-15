@@ -4,7 +4,7 @@
 const CONFIG = {
     // Your Cloudflare Worker URL, no trailing slash, e.g.
     // "https://mandulas-popup.yourname.workers.dev"
-    API_URL: "",
+    API_URL: "https://mandulas-admin.bnjmnsmk.workers.dev",
 };
 
 const $ = (id) => document.getElementById(id);
@@ -196,6 +196,35 @@ $("upload-btn").addEventListener("click", async () => {
     } finally {
         button.textContent = "Upload and replace";
     }
+});
+
+$("delete-btn").addEventListener("click", async () => {
+  if (!confirm("Delete the current popup image?")) {
+    return;
+  }
+  const button = $("delete-btn")
+  showMessage($("upload-error"), "")
+  showMessage($("upload-success"), "")
+  button.disabled = true
+  button.textContent = "Deleting..."
+  try {
+    const res = await fetch(CONFIG.API_URL + "/delete", {
+        method: "POST",
+        headers: authHeaders()
+    })
+    if (!res.ok) {
+        let message = "Deletion of popup failed: " + res.status 
+        throw new Error(message)
+    }
+    showMessage($("upload-success"), "Popup image deleted.")
+  } catch (err) {
+    showMessage($("upload-error"), err instanceof TypeError
+        ? "Can't reach the server."
+        : err.message || "Upload failed.");
+  } finally {
+    button.disabled = false
+    button.textContent = "Delete current popup"
+  }
 });
 
 /* ---------- START ---------- */
