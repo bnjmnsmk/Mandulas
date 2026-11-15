@@ -32,7 +32,7 @@ $("toggle-password").addEventListener("click", () => {
     const input = $("password");
     const show = input.type === "password";
     input.type = show ? "text" : "password";
-    $("toggle-password").textContent = show ? "Hide" : "Show";
+    $("toggle-password").textContent = show ? "Elrejt" : "Mutat";
 });
 
 $("login-form").addEventListener("submit", async (e) => {
@@ -42,17 +42,17 @@ $("login-form").addEventListener("submit", async (e) => {
     showMessage(errorEl, "");
 
     if (!CONFIG.API_URL) {
-        showMessage(errorEl, "API_URL is not set in admin.js.");
+        showMessage(errorEl, "Az API_URL nincs beállítva az admin.js-ben.");
         return;
     }
     const password = $("password").value;
     if (!password) {
-        showMessage(errorEl, "Please enter the password.");
+        showMessage(errorEl, "Kérlek, add meg a jelszót.");
         return;
     }
 
     button.disabled = true;
-    button.textContent = "Checking…";
+    button.textContent = "Ellenőrzés…";
     adminPassword = password;
     try {
         const res = await fetch(CONFIG.API_URL + "/check", {
@@ -64,15 +64,15 @@ $("login-form").addEventListener("submit", async (e) => {
             showView("upload");
         } else {
             adminPassword = null;
-            showMessage(errorEl, res.status === 401 ? "Wrong password." : "Server error (HTTP " + res.status + ").");
+            showMessage(errorEl, res.status === 401 ? "Hibás jelszó." : "Szerverhiba (HTTP " + res.status + ").");
             $("password").value = "";
         }
     } catch {
         adminPassword = null;
-        showMessage(errorEl, "Can't reach the server. Check API_URL and your connection.");
+        showMessage(errorEl, "A szerver nem érhető el. Ellenőrizd az API_URL-t és az internetkapcsolatot.");
     } finally {
         button.disabled = false;
-        button.textContent = "Sign in";
+        button.textContent = "Belépés";
     }
 });
 
@@ -89,14 +89,14 @@ let previewUrl = null;
 const dropzone = $("dropzone");
 const fileInput = $("file-input");
 
-$("mode-hint").textContent = "The image is sent to the server and saved as popup.jpg.";
+$("mode-hint").textContent = "A kép a szerverre kerül, és popup.jpg néven mentődik.";
 
 function pickFile(file) {
     if (!file) return;
     showMessage($("upload-error"), "");
     showMessage($("upload-success"), "");
     if (!file.type.startsWith("image/")) {
-        showMessage($("upload-error"), "Please choose an image file.");
+        showMessage($("upload-error"), "Kérlek, képfájlt válassz.");
         return;
     }
     selectedFile = file;
@@ -155,7 +155,7 @@ async function toJpeg(file) {
     bitmap.close();
     return new Promise((resolve, reject) =>
         canvas.toBlob(
-            (blob) => (blob ? resolve(blob) : reject(new Error("Conversion failed."))),
+            (blob) => (blob ? resolve(blob) : reject(new Error("Az átalakítás nem sikerült."))),
             "image/jpeg",
             0.92
         )
@@ -168,7 +168,7 @@ $("upload-btn").addEventListener("click", async () => {
     showMessage($("upload-error"), "");
     showMessage($("upload-success"), "");
     button.disabled = true;
-    button.textContent = "Uploading…";
+    button.textContent = "Feltöltés…";
     try {
         const jpeg = await toJpeg(selectedFile);
         const res = await fetch(CONFIG.API_URL + "/upload", {
@@ -178,7 +178,7 @@ $("upload-btn").addEventListener("click", async () => {
         });
 
         if (!res.ok) {
-            let message = "Upload failed (HTTP " + res.status + ").";
+            let message = "A feltöltés nem sikerült (HTTP " + res.status + ").";
             try {
                 const data = await res.json();
                 if (data && data.error) message = data.error;
@@ -186,44 +186,44 @@ $("upload-btn").addEventListener("click", async () => {
             throw new Error(message);
         }
 
-        showMessage($("upload-success"), "Popup image replaced.");
+        showMessage($("upload-success"), "A popup kép lecserélve.");
         clearFile();
     } catch (err) {
         showMessage($("upload-error"), err instanceof TypeError
-            ? "Can't reach the server."
-            : err.message || "Upload failed.");
+            ? "A szerver nem érhető el."
+            : err.message || "A feltöltés nem sikerült.");
         button.disabled = !selectedFile;
     } finally {
-        button.textContent = "Upload and replace";
+        button.textContent = "Feltöltés és csere";
     }
 });
 
 $("delete-btn").addEventListener("click", async () => {
-  if (!confirm("Delete the current popup image?")) {
+  if (!confirm("Biztosan törlöd a jelenlegi popup képet?")) {
     return;
   }
   const button = $("delete-btn")
   showMessage($("upload-error"), "")
   showMessage($("upload-success"), "")
   button.disabled = true
-  button.textContent = "Deleting..."
+  button.textContent = "Törlés…"
   try {
     const res = await fetch(CONFIG.API_URL + "/delete", {
         method: "POST",
         headers: authHeaders()
     })
     if (!res.ok) {
-        let message = "Deletion of popup failed: " + res.status 
+        let message = "A törlés nem sikerült: " + res.status 
         throw new Error(message)
     }
-    showMessage($("upload-success"), "Popup image deleted.")
+    showMessage($("upload-success"), "A popup kép törölve.")
   } catch (err) {
     showMessage($("upload-error"), err instanceof TypeError
-        ? "Can't reach the server."
-        : err.message || "Upload failed.");
+        ? "A szerver nem érhető el."
+        : err.message || "A törlés nem sikerült.");
   } finally {
     button.disabled = false
-    button.textContent = "Delete current popup"
+    button.textContent = "Jelenlegi popup törlése"
   }
 });
 

@@ -17,26 +17,26 @@
         <h1>Admin</h1>
         <div class="error" id="login-error" role="alert" hidden></div>
 
-        <label for="password">Password</label>
+        <label for="password">Jelszó</label>
         <div class="password-wrap">
             <input id="password" type="password" autocomplete="current-password" autofocus>
-            <button type="button" class="link-btn toggle" id="toggle-password">Show</button>
+            <button type="button" class="link-btn toggle" id="toggle-password">Mutat</button>
         </div>
 
-        <button type="submit" class="primary" id="login-submit">Sign in</button>
+        <button type="submit" class="primary" id="login-submit">Belépés</button>
     </form>
 </main>
 
 <main class="page" id="upload-view" hidden>
     <section class="card wide">
         <div class="row">
-            <h1>Popup image</h1>
-            <button type="button" class="link-btn" id="logout">Log out</button>
+            <h1>Popup kép</h1>
+            <button type="button" class="link-btn" id="logout">Kilépés</button>
         </div>
 
         <div class="dropzone" id="dropzone" role="button" tabindex="0">
-            <p id="dropzone-text">Drag &amp; drop an image here, or click to choose</p>
-            <img class="preview" id="preview" alt="Selected popup" hidden>
+            <p id="dropzone-text">Húzd ide a képet, vagy kattints a kiválasztáshoz</p>
+            <img class="preview" id="preview" alt="Kiválasztott popup kép" hidden>
             <input type="file" id="file-input" accept="image/*" hidden>
         </div>
 
@@ -44,8 +44,8 @@
         <div class="error" id="upload-error" role="alert" hidden></div>
         <div class="success" id="upload-success" hidden></div>
 
-        <button type="button" class="primary" id="upload-btn" disabled>Upload and replace</button>
-        <button type="button" class="primary" id="delete-btn">Delete current popup</button>
+        <button type="button" class="primary" id="upload-btn" disabled>Feltöltés és csere</button>
+        <button type="button" class="primary" id="delete-btn">Jelenlegi popup törlése</button>
         <p class="muted" id="mode-hint"></p>
     </section>
 </main>
